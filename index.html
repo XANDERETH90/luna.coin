@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>$LUNA - The Dreamy Moon Cat 🌙</title>
+    <meta name="description" content="Meet Luna, the sleepy moon cat who captured hearts with her dreamy expressions. Now immortalized on Solana blockchain.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --pale-blue: #a8d0f0;
+            --pale-green: #b8e6b8;
+            --pale-purple: #d4c5f9;
+            --pale-pink: #f5c2c7;
+            --pale-yellow: #fff3cd;
+            --soft-orange: #ffd3a5;
+            --bg-dark: #0f1419;
+            --bg-card: #1a1f2e;
+            --text-primary: #ffffff;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border-color: #334155;
+            --gradient-1: linear-gradient(135deg, var(--pale-blue), var(--pale-purple));
+            --gradient-2: linear-gradient(135deg, var(--pale-green), var(--pale-blue));
+            --gradient-3: linear-gradient(135deg, var(--pale-pink), var(--soft-orange));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Background Animation */
+        .animated-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(168, 208, 240, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(212, 197, 249, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 60%, rgba(184, 230, 184, 0.08) 0%, transparent 50%);
+            z-index: -2;
+            animation: backgroundFloat 20s ease-in-out infinite;
+        }
+
+        @keyframes backgroundFloat {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(-10px, -5px) rotate(0.5deg); }
+            66% { transform: translate(5px, -10px) rotate(-0.3deg); }
+        }
+
+        /* Custom Cat Illustration */
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .moon-element, .star-element, .cloud-element {
+            position: absolute;
+            opacity: 0.6;
+            animation: gentleFloat 8s ease-in-out infinite;
+        }
+
+        .moon-element {
+            top: 10%;
+            right: 15%;
+            width: 60px;
+            height: 60px;
+            background: var(--pale-yellow);
+            border-radius: 50%;
+            box-shadow: 0 0 30px rgba(255, 243, 205, 0.4);
+            animation-delay: 0s;
+        }
+
+        .star-element {
+            top: 25%;
+            right: 25%;
+            width: 8px;
+            height: 8px;
+            background: var(--pale-blue);
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            animation-delay: 2s;
+        }
+
+        .cloud-element {
+            top: 15%;
+            left: 10%;
+            width: 40px;
+            height: 20px;
+            background: rgba(168, 208, 240, 0.3);
+            border-radius: 20px;
+            animation-delay: 4s;
+        }
+
+        .cloud-element::before,
+        .cloud-element::after {
+            content: '';
+            position: absolute;
+            background: rgba(168, 208, 240, 0.3);
+            border-radius: 50%;
+        }
+
+        .cloud-element::before {
+            width: 20px;
+            height: 20px;
+            top: -10px;
+            left: 5px;
+        }
+
+        .cloud-element::after {
+            width: 25px;
+            height: 25px;
+            top: -12px;
+            right: 5px;
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1deg); }
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 20, 25, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-btn {
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: rgba(168, 208, 240, 0.2);
+            border-color: var(--pale-blue);
+            transform: translateY(-1px);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 2rem;
+            position: relative;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .hero-content .highlight {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .cat-illustration {
+            width: 400px;
+            height: 400px;
+            animation: catFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes catFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(1deg); }
+        }
+
+        /* Token Info Cards */
+        .token-info {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 4rem auto;
+            max-width: 800px;
+        }
+
+        .token-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.2rem;
+            color: var(--pale-blue);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-item p {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        /* Contract Address */
+        .contract-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 4rem auto;
+            max-width: 800px;
+            text-align: center;
+        }
+
+        .contract-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--pale-green);
+        }
+
+        .contract-address {
+            background: rgba(184, 230, 184, 0.1);
+            border: 1px solid var(--pale-green);
+            border-radius: 8px;
+            padding: 1rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            word-break: break-all;
+            margin-bottom: 1rem;
+            color: var(--pale-green);
+        }
+
+        .copy-btn {
+            background: var(--gradient-2);
+            border: none;
+            border-radius: 8px;
+            padding: 0.75rem 1.5rem;
+            color: var(--bg-dark);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .copy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(184, 230, 184, 0.3);
+        }
+
+        /* How to Buy Section */
+        .how-to-buy {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: var(--gradient-3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .step-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--pale-blue);
+            box-shadow: 0 10px 30px rgba(168, 208, 240, 0.1);
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--bg-dark);
+            margin: 0 auto 1rem;
+        }
+
+        .step-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--pale-purple);
+        }
+
+        .step-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .step-card a {
+            color: var(--pale-blue);
+            text-decoration: none;
+        }
+
+        .step-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* Story Section */
+        .story-section {
+            background: var(--bg-card);
+            padding: 6rem 2rem;
+            margin: 4rem 0;
+        }
+
+        .story-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .story-content {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .story-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .story-highlight {
+            color: var(--pale-pink);
+            font-weight: 600;
+        }
+
+        /* Tokenomics */
+        .tokenomics {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tokenomics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .tokenomics-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .tokenomics-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--pale-green);
+            box-shadow: 0 10px 30px rgba(184, 230, 184, 0.1);
+        }
+
+        .tokenomics-percentage {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .tokenomics-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--pale-green);
+        }
+
+        .tokenomics-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border-color);
+            padding: 3rem 2rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--pale-blue);
+        }
+
+        .footer-text {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                text-align: center;
+            }
+            
+            .hero-content {
+                order: 2;
+            }
+            
+            .hero-image {
+                order: 1;
+            }
+            
+            .cat-illustration {
+                width: 300px;
+                height: 300px;
+            }
+            
+            .nav-container {
+                padding: 0 1rem;
+            }
+            
+            .nav-links {
+                gap: 0.5rem;
+            }
+            
+            .nav-btn {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.8rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .how-to-buy,
+            .tokenomics {
+                padding: 4rem 1rem;
+            }
+        }
+
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="animated-background"></div>
+    
+    <div class="floating-elements">
+        <div class="moon-element"></div>
+        <div class="star-element"></div>
+        <div class="cloud-element"></div>
+    </div>
+
+    <header class="header">
+        <nav class="nav-container">
+            <div class="logo">$LUNA</div>
+            <div class="nav-links">
+                <a href="#" class="nav-btn" id="telegram-btn">📱 Telegram</a>
+                <a href="#" class="nav-btn" id="twitter-btn">🐦 Twitter</a>
+                <a href="#" class="nav-btn" id="chart-btn">📊 Chart</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1><span class="highlight">Luna</span><br>(aka Moon Cat)</h1>
+                    <div class="hero-description">
+                        Luna, the dreamy moon cat who captured hearts worldwide with her sleepy, ethereal expressions and love for stargazing. Her photos first went viral in early 2021, becoming an instant sensation among cat lovers and meme enthusiasts alike.
+                        <br><br>
+                        <span class="story-highlight">But now Luna is forever on Solana</span> 🌙
+                    </div>
+                </div>
+                
+                <div class="hero-image">
+                    <svg class="cat-illustration" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Cat Body -->
+                        <ellipse cx="200" cy="280" rx="80" ry="60" fill="url(#catBodyGradient)" opacity="0.9"/>
+                        
+                        <!-- Cat Head -->
+                        <circle cx="200" cy="200" r="70" fill="url(#catHeadGradient)" opacity="0.9"/>
+                        
+                        <!-- Cat Ears -->
+                        <path d="M150 160 L170 120 L190 160 Z" fill="url(#earGradient)" opacity="0.8"/>
+                        <path d="M210 160 L230 120 L250 160 Z" fill="url(#earGradient)" opacity="0.8"/>
+                        
+                        <!-- Inner Ears -->
+                        <path d="M160 150 L170 130 L180 150 Z" fill="#f5c2c7" opacity="0.6"/>
+                        <path d="M220 150 L230 130 L240 150 Z" fill="#f5c2c7" opacity="0.6"/>
+                        
+                        <!-- Eyes (sleepy) -->
+                        <ellipse cx="180" cy="190" rx="12" ry="6" fill="#2d3748" opacity="0.8"/>
+                        <ellipse cx="220" cy="190" rx="12" ry="6" fill="#2d3748" opacity="0.8"/>
+                        
+                        <!-- Eye highlights -->
+                        <ellipse cx="185" cy="188" rx="3" ry="2" fill="white" opacity="0.9"/>
+                        <ellipse cx="225" cy="188" rx="3" ry="2" fill="white" opacity="0.9"/>
+                        
+                        <!-- Nose -->
+                        <path d="M200 210 L195 220 L205 220 Z" fill="#f5c2c7" opacity="0.8"/>
+                        
+                        <!-- Mouth -->
+                        <path d="M200 225 Q190 235 185 230" stroke="#2d3748" stroke-width="2" fill="none" opacity="0.6"/>
+                        <path d="M200 225 Q210 235 215 230" stroke="#2d3748" stroke-width="2" fill="none" opacity="0.6"/>
+                        
+                        <!-- Whiskers -->
+                        <line x1="140" y1="205" x2="170" y2="210" stroke="#2d3748" stroke-width="2" opacity="0.4"/>
+                        <line x1="140" y1="215" x2="170" y2="215" stroke="#2d3748" stroke-width="2" opacity="0.4"/>
+                        <line x1="230" y1="210" x2="260" y2="205" stroke="#2d3748" stroke-width="2" opacity="0.4"/>
+                        <line x1="230" y1="215" x2="260" y2="215" stroke="#2d3748" stroke-width="2" opacity="0.4"/>
+                        
+                        <!-- Tail -->
+                        <path d="M280 280 Q320 260 330 220 Q325 200 300 210 Q280 230 270 260" fill="url(#tailGradient)" opacity="0.8"/>
+                        
+                        <!-- Paws -->
+                        <ellipse cx="160" cy="330" rx="20" ry="12" fill="url(#pawGradient)" opacity="0.7"/>
+                        <ellipse cx="200" cy="340" rx="20" ry="12" fill="url(#pawGradient)" opacity="0.7"/>
+                        <ellipse cx="240" cy="330" rx="20" ry="12" fill="url(#pawGradient)" opacity="0.7"/>
+                        
+                        <!-- Stars around the cat -->
+                        <g opacity="0.6">
+                            <path d="M100 100 L102 108 L110 108 L104 113 L106 121 L100 116 L94 121 L96 113 L90 108 L98 108 Z" fill="#fff3cd"/>
+                            <path d="M320 150 L322 158 L330 158 L324 163 L326 171 L320 166 L314 171 L316 163 L310 158 L318 158 Z" fill="#a8d0f0"/>
+                            <path d="M150 80 L152 88 L160 88 L154 93 L156 101 L150 96 L144 101 L146 93 L140 88 L148 88 Z" fill="#d4c5f9"/>
+                            <path d="M300 320 L302 328 L310 328 L304 333 L306 341 L300 336 L294 341 L296 333 L290 328 L298 328 Z" fill="#b8e6b8"/>
+                        </g>
+                        
+                        <!-- Crescent moon above -->
+                        <path d="M200 60 Q180 40 160 60 Q180 80 200 60" fill="#fff3cd" opacity="0.8"/>
+                        
+                        <!-- Gradients -->
+                        <defs>
+                            <linearGradient id="catBodyGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#a8d0f0;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#d4c5f9;stop-opacity:1" />
+                            </linearGradient>
+                            <linearGradient id="catHeadGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#a8d0f0;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#d4c5f9;stop-opacity:1" />
+                            </linearGradient>
+                            <linearGradient id="earGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#b8e6b8;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#a8d0f0;stop-opacity:1" />
+                            </linearGradient>
+                            <linearGradient id="tailGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#d4c5f9;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#f5c2c7;stop-opacity:1" />
+                            </linearGradient>
+                            <linearGradient id="pawGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#ffd3a5;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#f5c2c7;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <section class="token-info fade-in">
+            <div class="token-stats">
+                <div class="stat-item">
+                    <h3>Supply</h3>
+                    <p>1,000,000,000</p>
+                </div>
+                <div class="stat-item">
+                    <h3>Tax</h3>
+                    <p>0%</p>
+                </div>
+                <div class="stat-item">
+                    <h3>LP</h3>
+                    <p>Burnt</p>
+                </div>
+                <div class="stat-item">
+                    <h3>Network</h3>
+                    <p>Solana</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="contract-section fade-in">
+            <h2 class="contract-title">Contract Address</h2>
+            <div class="contract-address" id="contract-ca">
+                7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU
+            </div>
+            <button class="copy-btn" onclick="copyContract()">Copy CA</button>
+        </section>
+
+        <section class="how-to-buy fade-in">
+            <h2 class="section-title">How to Buy</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Create Wallet</h3>
+                    <p>Download <a href="https://phantom.app" target="_blank">Phantom</a> or your Solana wallet of choice and follow the simple steps to create a new account.</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Get Some SOL</h3>
+                    <p>If you don't have any $SOL, you can buy directly on <a href="https://phantom.app" target="_blank">Phantom</a>, transfer from another wallet, or buy on another exchange and send it to your wallet.</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Swap for $LUNA</h3>
+                    <p>Paste the token address (CA) into wallet and swap $SOL for $LUNA. There's zero taxes so you don't need to worry.</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3>Welcome to the Luna family!</h3>
+                    <p>Meow! Meow! You're now part of the dreamy Luna community. Hold tight and enjoy the ride to the moon! 🌙</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="story-section fade-in">
+            <div class="story-container">
+                <h2 class="section-title">Luna's Story</h2>
+                <div class="story-content">
+                    <p>Luna, affectionately known as the "moon cat," captured the hearts of millions worldwide with her dreamy, sleepy expressions and ethereal beauty. Her photos first went viral in early 2021, becoming an instant internet sensation.</p>
+                    
+                    <p>People adored her peaceful, contemplative expressions, which seemed to perfectly capture the feeling of gazing at stars on a quiet night. Luna became a symbol of tranquility and wonder in our fast-paced digital world.</p>
+                    
+                    <p>Her gentle nature and mystical appearance brought calm and joy to a global audience during uncertain times, making her a beacon of <span class="story-highlight">serenity and dreams</span>.</p>
+                    
+                    <p>While Luna may have crossed the rainbow bridge, her spirit lives on forever in the stars... and now on the Solana blockchain! 🌟</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tokenomics fade-in">
+            <h2 class="section-title">Tokenomics</h2>
+            <div class="tokenomics-grid">
+                <div class="tokenomics-card">
+                    <div class="tokenomics-percentage">93%</div>
+                    <h3>Liquidity Pool</h3>
+                    <p>Liquidity locked and burnt for community safety and long-term stability</p>
+                </div>
+                
+                <div class="tokenomics-card">
+                    <div class="tokenomics-percentage">5%</div>
+                    <h3>Marketing</h3>
+                    <p>Reserved for marketing initiatives and community growth activities</p>
+                </div>
+                
+                <div class="tokenomics-card">
+                    <div class="tokenomics-percentage">2%</div>
+                    <h3>Development</h3>
+                    <p>Allocated for ongoing development and ecosystem improvements</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#" class="footer-link" id="footer-telegram">Telegram</a>
+                <a href="#" class="footer-link" id="footer-twitter">Twitter</a>
+                <a href="#" class="footer-link" id="footer-chart">Chart</a>
+                <a href="#" class="footer-link">Whitepaper</a>
+            </div>
+            <div class="footer-text">
+                © 2025 $LUNA Memecoin. All rights reserved. | Made with 💜 for the dreamers
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Copy contract address functionality
+        function copyContract() {
+            const contractAddress = document.getElementById('contract-ca').textContent.trim();
+            navigator.clipboard.writeText(contractAddress).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                const originalText = btn.textContent;
+                btn.textContent = 'Copied! ✓';
+                btn.style.background = 'var(--gradient-2)';
+                
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.background = '';
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+                alert('Failed to copy address. Please copy manually.');
+            });
+        }
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Placeholder functionality for social links
+        document.addEventListener('click', (e) => {
+            if (e.target.id === 'telegram-btn' || e.target.id === 'footer-telegram') {
+                alert('Add your Telegram link here');
+                // Replace with: window.open('YOUR_TELEGRAM_LINK', '_blank');
+            }
+            if (e.target.id === 'twitter-btn' || e.target.id === 'footer-twitter') {
+                alert('Add your Twitter link here');
+                // Replace with: window.open('YOUR_TWITTER_LINK', '_blank');
+            }
+            if (e.target.id === 'chart-btn' || e.target.id === 'footer-chart') {
+                alert('Add your Chart link here');
+                // Replace with: window.open('YOUR_CHART_LINK', '_blank');
+            }
+        });
+
+        // Add some interactive sparkle effects on mouse move
+        let mouseX = 0;
+        let mouseY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            if (Math.random() > 0.97) {
+                createSparkle(mouseX, mouseY);
+            }
+        });
+
+        function createSparkle(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.style.position = 'fixed';
+            sparkle.style.left = (x - 5) + 'px';
+            sparkle.style.top = (y - 5) + 'px';
+            sparkle.style.width = '10px';
+            sparkle.style.height = '10px';
+            sparkle.style.background = 'var(--pale-blue)';
+            sparkle.style.borderRadius = '50%';
+            sparkle.style.pointerEvents = 'none';
+            sparkle.style.zIndex = '9999';
+            sparkle.style.opacity = '0.8';
+            sparkle.style.transform = 'scale(0)';
+            sparkle.style.transition = 'all 0.8s ease-out';
+            
+            document.body.appendChild(sparkle);
+            
+            // Animate sparkle
+            requestAnimationFrame(() => {
+                sparkle.style.transform = 'scale(1)';
+                sparkle.style.opacity = '1';
+            });
+            
+            setTimeout(() => {
+                sparkle.style.transform = 'scale(0) translateY(-50px)';
+                sparkle.style.opacity = '0';
+            }, 100);
+            
+            // Remove sparkle
+            setTimeout(() => {
+                if (document.body.contains(sparkle)) {
+                    document.body.removeChild(sparkle);
+                }
+            }, 900);
+        }
+
+        // Add parallax effect to floating elements
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.moon-element, .star-element, .cloud-element');
+            
+            parallaxElements.forEach((element, index) => {
+                const speed = 0.5 + (index * 0.2);
+                element.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // Cat illustration hover effect
+        const catIllustration = document.querySelector('.cat-illustration');
+        if (catIllustration) {
+            catIllustration.addEventListener('mouseenter', () => {
+                catIllustration.style.transform = 'scale(1.05)';
+                catIllustration.style.transition = 'transform 0.3s ease';
+            });
+            
+            catIllustration.addEventListener('mouseleave', () => {
+                catIllustration.style.transform = 'scale(1)';
+            });
+        }
+
+        // Add a subtle typing effect to the hero title
+        const heroTitle = document.querySelector('.hero-content h1');
+        if (heroTitle) {
+            const originalText = heroTitle.innerHTML;
+            heroTitle.innerHTML = '';
+            
+            let index = 0;
+            function typeWriter() {
+                if (index < originalText.length) {
+                    heroTitle.innerHTML += originalText.charAt(index);
+                    index++;
+                    setTimeout(typeWriter, 100);
+                }
+            }
+            
+            // Start typing effect after a short delay
+            setTimeout(typeWriter, 1000);
+        }
+    </script>
+</body>
+</html>
